@@ -615,6 +615,20 @@ html.cn-over .cur-dot,html.cn-over .cur-ring{opacity:0 !important}
 .cn-try{font:inherit;font-size:.95rem;font-weight:600;padding:10px 24px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:#12735c;cursor:pointer;transition:background .2s,color .2s}
 .cn-try:hover{background:#12735c;color:#fff}
 .cn-try:disabled{opacity:.55}
+.cn-screen[data-theme=light]{--cn-status:#e5e5e5;--cn-paper:#fff;--cn-ink:#111}
+.cn-screen[data-theme=dark]{--cn-status:#0a0a0a;--cn-paper:#171717;--cn-ink:#f5f5f5}
+/* a hand-drawn arrow ties the note to the button it talks about */
+.cn-cta{position:relative;display:inline-flex;flex-direction:column;align-items:center}
+.cn-note{position:absolute;top:calc(50% - 12px);inset-inline-start:calc(100% + 8px);display:flex;align-items:flex-start;gap:8px;margin:0;width:max-content;font-size:.88rem;line-height:1.5;color:#6b7280;text-align:start}
+.cn-note span{margin-top:19px}
+.cn-arrow{width:66px;height:42px;flex:none;fill:none;stroke:#12735c;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+[dir=rtl] .cn-arrow{transform:scaleX(-1)}
+@media(max-width:999px){
+  .cn-note{position:static;flex-direction:column;align-items:center;gap:2px;margin-top:8px;text-align:center}
+  .cn-note span{margin-top:12px}
+  .cn-arrow{transform:rotate(45deg)}
+  [dir=rtl] .cn-arrow{transform:rotate(-45deg) scaleX(-1)}
+}
 html.cn-inphone .cur-dot,html.cn-inphone .cur-ring{opacity:0}
 /* typing in a tiny frame on a phone is painful: there the full site button is enough */
 @media(max-width:719px),(pointer:coarse) and (max-height:600px){.cn-try{display:none}}
@@ -811,11 +825,14 @@ html.cn-inphone .cur-dot,html.cn-inphone .cur-ring{opacity:0}
 <div class="cn-dots"><button type="button" class="on" aria-label="Page 1"></button><button type="button" aria-label="Page 2"></button><button type="button" aria-label="Page 3"></button><button type="button" aria-label="Page 4"></button><button type="button" aria-label="Page 5"></button></div>
 </div>
 <div class="cn-device" id="cnDevice">
-<figure class="cn-phone" id="cnPhone"><video muted loop playsinline preload="none" poster="comic-notes-phone.jpg" aria-label="Screen recording of Comic Notes on a phone: typing notes, animated punctuation marks and the highlighter"><source src="comic-notes-phone.mp4" type="video/mp4"></video><div class="cn-screen"><div class="cn-logical"><div class="cn-status"><b>9:41</b><div class="cn-island"></div><svg viewBox="0 0 150 32" aria-hidden="true"><path d="M0 19h8v10H0zM12 13h8v16h-8zM24 7h8v22h-8zM36 1h8v28h-8zM58 9q18-16 36 0l-5 6q-13-11-26 0zM66 18q10-8 20 0l-5 6q-5-4-10 0zM76 30l-5-6q5-4 10 0zM110 8h32v16h-32z"/><rect x="106" y="4" width="40" height="24" rx="7" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".45"/></svg></div><div class="cn-slot"></div><div class="cn-home"></div></div></div></figure>
+<figure class="cn-phone" id="cnPhone"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="comic-notes-phone.jpg" aria-label="Screen recording of Comic Notes on a phone: typing notes, animated punctuation marks and the highlighter"><source src="comic-notes-phone.mp4" type="video/mp4"></video><div class="cn-screen"><div class="cn-logical"><div class="cn-status"><b>9:41</b><div class="cn-island"></div><svg viewBox="0 0 150 32" aria-hidden="true"><path d="M0 19h8v10H0zM12 13h8v16h-8zM24 7h8v22h-8zM36 1h8v28h-8zM58 9q18-16 36 0l-5 6q-13-11-26 0zM66 18q10-8 20 0l-5 6q-5-4-10 0zM76 30l-5-6q5-4 10 0zM110 8h32v16h-32z"/><rect x="106" y="4" width="40" height="24" rx="7" fill="none" stroke="currentColor" stroke-width="2.5" opacity=".45"/></svg></div><div class="cn-slot"></div><div class="cn-home"></div></div></div></figure>
 <button type="button" class="cn-try" id="cnTry" data-ar-html="جرّبه بنفسك" data-en-html="Try it yourself">Try it yourself</button>
 </div>
 </div>
+<div class="cn-cta">
 <a href="https://tirpo-comic-notes.netlify.app" target="_blank" rel="noopener" class="cn-btn" data-ar-html="افتح التطبيق ↗">Open Comic Notes ↗</a>
+<p class="cn-note"><svg class="cn-arrow" viewBox="0 0 66 42" aria-hidden="true"><path d="M62 31C46 41 22 31 4 12"/><path d="M15.8 14.1 4 12 6.1 23.8"/></svg><span data-ar-html="ما يشتغل فوق تمام؟<br>افتحه من هنا." data-en-html="Not working right up there?<br>Open it here.">Not working right up there?<br>Open it here.</span></p>
+</div>
 <div class="cn-stack" dir="ltr">HTML · TAILWIND CSS · GSAP</div>
 </div>
 <div class="cn-cur" id="cnCur" aria-hidden="true"><svg viewBox="0 0 96 96"><g class="cn-word"><path id="cnRing" fill="none" d="M48 13a35 35 0 1 1-.01 0"/><text><textPath href="#cnRing" textLength="218" lengthAdjust="spacing">SEE • MORE •</textPath></text></g><circle cx="48" cy="48" r="21" fill="#a58725"/><path class="cn-arrow" d="M39 48h17M49 41l7 7-7 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -1499,6 +1516,7 @@ function toggleLang(){
 
 
 <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/DrawSVGPlugin.min.js"></script>
 <script>
 /* ---------- Comic Notes book ---------- */
 (function(){
@@ -1518,14 +1536,18 @@ function toggleLang(){
   var screenEl=phone.querySelector('.cn-screen'), logical=phone.querySelector('.cn-logical'), slot=phone.querySelector('.cn-slot');
   var tiny=matchMedia('(max-width:719px), (pointer:coarse) and (max-height:600px)');
   var ready=null, restW=0;
-  if(reduce)film.controls=true;
-  else{
-    new IntersectionObserver(function(es){ seen=es[0].isIntersecting; if(seen&&!stopped&&!live)film.play().catch(function(){film.controls=true}); else film.pause() },{threshold:.3}).observe(film);
-    film.addEventListener('click',function(){
-      if(!tiny.matches){setLive(true); return}
-      stopped=!film.paused; if(stopped)film.pause(); else film.play();
-    });
-  }
+  // the app says which theme it is in, so the bars around it match
+  addEventListener('message',function(e){
+    var f=slot.querySelector('iframe'), t=e.data&&e.data.comicTheme;
+    if(f&&e.source===f.contentWindow&&(t==='light'||t==='dark'))screenEl.setAttribute('data-theme',t);
+  });
+  // no player buttons at all: a click opens the app (on a phone it plays or pauses the film)
+  function start(){film.play().catch(function(){})}
+  if(!reduce)new IntersectionObserver(function(es){ seen=es[0].isIntersecting; if(seen&&!stopped&&!live)start(); else film.pause() },{threshold:.3}).observe(film);
+  film.addEventListener('click',function(){
+    if(!tiny.matches){setLive(true); return}
+    stopped=!film.paused; if(stopped)film.pause(); else start();
+  });
 
   // how wide a plain scrollbar is here (0 on Mac and phones), read from a blank frame so this page's styling does not count
   function barWidth(){
@@ -1571,12 +1593,19 @@ function toggleLang(){
       });
     }else{
       live=false; setBtn('Try it yourself','جرّبه بنفسك'); root.classList.remove('cn-inphone');
-      if(seen&&!stopped&&!reduce)film.play().catch(function(){});
+      if(seen&&!stopped&&!reduce)start();
       tween(phone,{width:restW+'px',duration:.6,ease:'expo.out',onComplete:function(){if(!live)phone.style.width=''}});
       tween(screenEl,{opacity:0,duration:.35,ease:'power2.out',onComplete:function(){if(!live)screenEl.style.visibility='hidden'}});
     }
   }
   tryBtn.addEventListener('click',function(){setLive(!live)});
+  // the arrow draws itself from the note to the button the first time it is seen
+  var arrow=box.querySelector('.cn-arrow'), drawn=false;
+  if(!reduce)new IntersectionObserver(function(es,o){
+    if(!es[0].isIntersecting||drawn||!window.gsap||!window.DrawSVGPlugin)return;
+    drawn=true; o.disconnect(); gsap.registerPlugin(DrawSVGPlugin);
+    gsap.from(arrow.querySelectorAll('path'),{drawSVG:0,duration:.7,stagger:.55,ease:'power2.inOut'});
+  },{threshold:1}).observe(arrow);
   // the page's own cursor cannot follow into the app, so it steps out of the way
   screenEl.addEventListener('pointerenter',function(){root.classList.add('cn-inphone')});
   screenEl.addEventListener('pointerleave',function(){root.classList.remove('cn-inphone')});
